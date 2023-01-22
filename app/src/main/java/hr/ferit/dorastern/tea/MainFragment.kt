@@ -33,6 +33,10 @@ class MainFragment : Fragment() {
         val addButton= view.findViewById<ImageButton>(R.id.addTeaButton)
         searchList=view.findViewById(R.id.teaList)
 
+
+
+        val deleateButton= view.findViewById<ImageButton>(R.id.deleteButton)
+
         val fragmentTransaction: FragmentTransaction? =
             activity?.supportFragmentManager?.beginTransaction()
 

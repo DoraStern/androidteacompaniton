@@ -2,7 +2,9 @@ package hr.ferit.dorastern.tea
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.drawable.BitmapDrawable
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -13,12 +15,17 @@ import androidx.core.content.ContextCompat.startActivity
 import androidx.fragment.app.FragmentTransaction
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.google.firebase.firestore.FirebaseFirestore
 
 
 class TeaAdapter (val items: ArrayList<TeaData>, val fragmentTransaction: FragmentTransaction?): RecyclerView.Adapter<TeaAdapter.MyViewHolder>(){
 
+    private  lateinit var db : FirebaseFirestore
+
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
+
+        db= FirebaseFirestore.getInstance()
         val itemView = LayoutInflater.from(parent.context).inflate(R.layout.recycler_item, parent, false)
         return MyViewHolder(itemView)
     }
@@ -33,16 +40,31 @@ class TeaAdapter (val items: ArrayList<TeaData>, val fragmentTransaction: Fragme
         holder.editButton.setOnClickListener{
             val sendBundle= Bundle()
             sendBundle.putString("id", currentItem.id)
-
             holder.editFragment.arguments=sendBundle
             fragmentTransaction?.replace(R.id.fragmentMain,holder.editFragment)
             fragmentTransaction?.commit()
 
         }
 
-        holder.deleteButton.setOnClickListener{
+        holder.deleteButton.setOnClickListener {
 
+            val documentId = items[position].id
+
+            items.removeAt(position)
+            notifyItemRemoved(position)
+
+            db.collection("TeaDetails").document(documentId!!).delete()
+                .addOnSuccessListener {
+                    notifyDataSetChanged()
+                    Log.d("YourAdapter", "Item deleted from Firestore")
+
+                }
+                .addOnFailureListener { e ->
+                    Log.w("YourAdapter", "Error deleting item from Firestore", e)
+                }
         }
+
+
 
     }
 
@@ -69,6 +91,11 @@ class TeaAdapter (val items: ArrayList<TeaData>, val fragmentTransaction: Fragme
         val editFragment= FirstFragment()
         val editButton= itemView.findViewById<ImageButton>(R.id.editButton)
         val deleteButton= itemView.findViewById<ImageButton>(R.id.deleteButton)
+
+
+
+
+
     }
 
 
