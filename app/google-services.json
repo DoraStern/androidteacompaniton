@@ -1,0 +1,68 @@
+{
+  "project_info": {
+    "project_number": "922368129306",
+    "project_id": "teadatabase-d94c9",
+    "storage_bucket": "teadatabase-d94c9.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:922368129306:android:2e3ee318b01a700532d4a3",
+        "android_client_info": {
+          "package_name": "hr.ferit.dorastern.tea"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "922368129306-ejkr91d5bim1b79gicpol3nqhagcscls.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAY2Zqtlo0PN3tmUL-E3KxLyM8Mn4vUePo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "922368129306-ejkr91d5bim1b79gicpol3nqhagcscls.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:922368129306:android:81aeee727e14619f32d4a3",
+        "android_client_info": {
+          "package_name": "hr.ferit.dorastern.teacompanion"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "922368129306-ejkr91d5bim1b79gicpol3nqhagcscls.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAY2Zqtlo0PN3tmUL-E3KxLyM8Mn4vUePo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "922368129306-ejkr91d5bim1b79gicpol3nqhagcscls.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
