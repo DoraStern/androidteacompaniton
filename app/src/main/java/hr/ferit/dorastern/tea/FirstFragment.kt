@@ -7,6 +7,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.provider.MediaStore
 import android.text.InputType
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -76,8 +77,52 @@ class FirstFragment : Fragment() {
 
         }
 
+        fun getTea(): TeaData{
+            val tea=TeaData()
+
+            tea.imageUrl= teaName.text.toString()
+            tea.name=teaName.text.toString()
+            tea.type=teaType.text.toString()
+            tea.description=teaDescription.text.toString()
+            tea.comment= teaComment.text.toString()
+            //tea.ingerdients=
+            tea.rating= teaRating.rating.toDouble()
+
+
+
+
+            return tea
+        }
+
+        fun saveTea(){
+
+            val tea= getTea()
+
+            val teaMap= hashMapOf(
+                "name" to tea.name,
+                "type" to tea.type,
+                "description" to tea.description,
+                "comment" to tea.comment,
+                "imageUrl" to tea.imageUrl,
+                "rating" to tea.rating,
+
+                )
+
+            if (teaID != null){
+                db.collection("TeaDetails").document(teaID)
+                    .set(teaMap)
+                    .addOnSuccessListener { Log.d("tag","DocumentSnapshot successfully written!") }
+                    .addOnFailureListener{e -> Log.w("tag", "Error writing document", e)}
+            }
+            else{
+                db.collection("TeaDetails").add(teaMap)
+            }
+        }
+
+
         val nextButton= view.findViewById<Button>(R.id.button_first)
         nextButton.setOnClickListener {
+            saveTea()
 
             val bundle = Bundle()
 
@@ -89,6 +134,7 @@ class FirstFragment : Fragment() {
             bundle.putFloat("teaRating", teaRating.rating)
             //bundle.putString("dateAdded", dateAdded.text.toString())
 
+
             val fragment = SecondFragment()
             fragment.arguments= bundle
 
@@ -97,6 +143,10 @@ class FirstFragment : Fragment() {
             fragmentTransaction?.commit()
 
         }
+
+
+
+
 
 
         return view
@@ -147,6 +197,8 @@ class FirstFragment : Fragment() {
             val imageUrl = input.text.toString()
         })
     }
+
+
 
 
 }
