@@ -1,6 +1,7 @@
 package hr.ferit.dorastern.tea
 
 
+import android.app.DatePickerDialog
 import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
@@ -10,15 +11,20 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.RatingBar
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentTransaction
+import androidx.fragment.app.findFragment
 import com.google.firebase.firestore.FirebaseFirestore
+import java.text.SimpleDateFormat
+import java.util.*
 
 
 /**
@@ -30,31 +36,48 @@ class FirstFragment : Fragment() {
     private val CAMERA_REQUEST_CODE=1
     // This property is only valid between onCreateView and
     // onDestroyView.
-
+    private lateinit var dateText: TextView
+    private val dateFormat = SimpleDateFormat("dd.MM.yyyy.", Locale.getDefault())
     lateinit var db: FirebaseFirestore
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-
-
-
         val view=inflater.inflate(R.layout.fragment_first, container, false)
-
 
         val teaID= arguments?.getString("id")
         val teaID2= arguments?.getString("id2")
 
 
         val imageUrl= view.findViewById<ImageView>(R.id.imageDetail)
+
         val teaName= view.findViewById<EditText>(R.id.nameSetup)
         val teaType= view.findViewById<EditText>(R.id.typeSetup)
         val teaDescription=  view.findViewById<EditText>(R.id.descriptionSetup)
         val teaComment= view.findViewById<EditText>(R.id.commentSetup)
         val teaRating= view.findViewById<RatingBar>(R.id.ratingDetail)
+        val dateBtn=view.findViewById<Button>(R.id.dateSetup)
 
+         dateText= view.findViewById<TextView>(R.id.DateAdded)
+        dateText.visibility= View.INVISIBLE
 
+        dateBtn.setOnClickListener {
+            val calendar = Calendar.getInstance()
+            val year = calendar.get(Calendar.YEAR)
+            val month = calendar.get(Calendar.MONTH)
+            val day = calendar.get(Calendar.DAY_OF_MONTH)
+
+            val datePickerDialog = DatePickerDialog(requireContext(),
+                DatePickerDialog.OnDateSetListener { _, selectedYear, selectedMonth, selectedDay ->
+                    val selectedDate = Calendar.getInstance()
+                    selectedDate.set(selectedYear, selectedMonth, selectedDay)
+                    dateText.text = dateFormat.format(selectedDate.time)
+                }, year, month, day)
+            datePickerDialog.show()
+
+            dateText.visibility= View.VISIBLE
+        }
        // val dateAdded= binding.DateAdded
         db= FirebaseFirestore.getInstance()
 
@@ -87,7 +110,7 @@ class FirstFragment : Fragment() {
                     teaDescription.setText(tea?.description.toString())
                     teaComment.setText(tea?.comment.toString())
                     teaRating.rating = tea?.rating?.toFloat() ?: 0.0f
-
+                    dateText.setText(tea?.date.toString())
                 }
             }
 
@@ -104,8 +127,7 @@ class FirstFragment : Fragment() {
             tea.comment= teaComment.text.toString()
             //tea.ingerdients=
             tea.rating= teaRating.rating.toDouble()
-
-
+            tea.date= dateText.text.toString()
 
 
             return tea
@@ -122,6 +144,7 @@ class FirstFragment : Fragment() {
                 "comment" to tea.comment,
                 "imageUrl" to tea.imageUrl,
                 "rating" to tea.rating,
+                "date" to tea.date,
 
                 )
 
@@ -136,16 +159,12 @@ class FirstFragment : Fragment() {
             }
         }
 
-
         val nextButton= view.findViewById<ImageButton>(R.id.saveButton)
         nextButton.setOnClickListener {
             saveTea()
 
             val bundle = Bundle()
-
             bundle.putString("id", teaID)
-
-
 
             val fragment = SecondFragment()
             fragment.arguments= bundle
@@ -155,7 +174,6 @@ class FirstFragment : Fragment() {
             fragmentTransaction?.commit()
 
         }
-
         val backButton= view.findViewById<ImageButton>(R.id.backButton)
         backButton.setOnClickListener{
 
@@ -165,16 +183,8 @@ class FirstFragment : Fragment() {
             fragmentTransaction?.commit()
 
         }
-
-
-
-
-
-
         return view
-
     }
-
 
     private fun showPictureDialog() {
         val pictureDialog = AlertDialog.Builder(requireContext())
@@ -183,14 +193,14 @@ class FirstFragment : Fragment() {
         pictureDialog.setItems(pictureDialogItems
         ) { _, which ->
             when (which) {
-                0 -> choosePhotoFromGallary()
+                0 -> choosePhotoFromGallery()
                // 1 -> takePhotoFromCamera()
                 1 -> inputUrl()
             }
         }
         pictureDialog.show()
     }
-    private fun choosePhotoFromGallary() {
+    private fun choosePhotoFromGallery() {
         val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
         intent.type = "image/*"
        startActivityForResult(intent, GALLERY_REQUEST_CODE)

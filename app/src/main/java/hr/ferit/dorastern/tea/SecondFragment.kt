@@ -34,6 +34,7 @@ class SecondFragment : Fragment(){
         val teaDescription= view.findViewById<TextView>(R.id.descriptionDetail)
         val teaComment= view.findViewById<TextView>(R.id.commentDetail)
        val teaRating= view.findViewById<RatingBar>(R.id.ratingDetail)
+        val teaDate= view.findViewById<TextView>(R.id.dateDetail)
 
         val menuButton= view.findViewById<ImageButton>(R.id.saveButton)
         teaRating.setIsIndicator(true)
@@ -51,7 +52,7 @@ class SecondFragment : Fragment(){
                     teaDescription.setText(tea?.description.toString())
                     teaComment.setText(tea?.comment.toString())
                     teaRating.rating = tea?.rating?.toFloat() ?: 0.0f
-
+                    teaDate.setText(tea?.date.toString())
                 }
             }
 

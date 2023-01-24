@@ -13,14 +13,12 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.firestore.FirebaseFirestore
 
-
 class MainFragment : Fragment() {
     private  lateinit var searchList: RecyclerView
     private lateinit var oglist: ArrayList<TeaData>
    private  lateinit var db : FirebaseFirestore
 
     private lateinit var myadapter: TeaAdapter
-
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -32,7 +30,6 @@ class MainFragment : Fragment() {
 
         db= FirebaseFirestore.getInstance()
 
-
         val searchButton= view.findViewById<ImageButton>(R.id.searchButton)
         val editFragment= FirstFragment()
         val addButton= view.findViewById<ImageButton>(R.id.addTeaButton)
@@ -42,23 +39,18 @@ class MainFragment : Fragment() {
         val filterButton= view.findViewById<ImageButton>(R.id.saveButton)
         var xButton= view.findViewById<ImageButton>(R.id.xButton)
 
-
         val popup = PopupMenu(requireContext(), filterButton)
         popup.inflate(R.menu.filter_menu_options)
-
 
         filterButton.setOnClickListener{
             popup.show()
         }
-
         val searchText= view.findViewById<EditText>(R.id.searchText)
 
         val fragmentTransaction: FragmentTransaction? =
             activity?.supportFragmentManager?.beginTransaction()
 
-
         db.collection("TeaDetails").get().addOnSuccessListener {
-
                 result ->
             oglist= ArrayList()
             for(data in result.documents)
@@ -69,13 +61,11 @@ class MainFragment : Fragment() {
                     oglist.add(tea)
                 }
             }
-
             myadapter=TeaAdapter(oglist, fragmentTransaction)
 
             searchList.adapter= myadapter
 
         }
-
 
         popup.setOnMenuItemClickListener { item ->
             when (item.itemId) {
@@ -83,7 +73,6 @@ class MainFragment : Fragment() {
                     oglist.sortBy { it.name?.lowercase()  }
                     myadapter.refresh()
                     true
-
                 }
                 R.id.option2 -> {
                     oglist.sortBy { it.type?.lowercase() }
@@ -95,10 +84,10 @@ class MainFragment : Fragment() {
                     myadapter.refresh()
                     true
                 }
-                else -> false
+                else ->
+                    false
             }
         }
-
         addButton?.setOnClickListener{
 
 
@@ -107,12 +96,8 @@ class MainFragment : Fragment() {
             fragmentTransaction?.commit()
         }
 
-
-
         searchList.layoutManager = LinearLayoutManager(this.context)
         searchList.setHasFixedSize(true)
-
-
 
             xButton.setOnClickListener{
                 searchText.setText("")
@@ -126,15 +111,8 @@ class MainFragment : Fragment() {
             else{
                 myadapter.restoreList()
             }
-
         }
-
-
-
-
-
         return view
     }
-
 }
 

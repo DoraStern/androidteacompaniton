@@ -20,7 +20,7 @@ import kotlin.collections.ArrayList
 class TeaAdapter (var items: ArrayList<TeaData>, val fragmentTransaction: FragmentTransaction?): RecyclerView.Adapter<TeaAdapter.MyViewHolder>(){
 
     private  lateinit var db : FirebaseFirestore
-    private val originalList = items
+    private val originalList = ArrayList(items)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
 
@@ -34,9 +34,8 @@ class TeaAdapter (var items: ArrayList<TeaData>, val fragmentTransaction: Fragme
         holder.teaName.setText(currentItem.name)
         holder.teaType.setText(currentItem.type)
         holder.teaDescription.setText(currentItem.description)
-        holder.teaComment.setText(currentItem.comment)
         holder.teaRating.rating=currentItem.rating?.toFloat()?:0.0f
-
+        holder.teaDate.setText(currentItem?.date)
 
         val popup = PopupMenu(holder.menuButton.context, holder.menuButton)
         popup.inflate(R.menu.basic_menu)
@@ -90,21 +89,16 @@ class TeaAdapter (var items: ArrayList<TeaData>, val fragmentTransaction: Fragme
             it.name?.contains(query, true) ?: false || it.type?.contains(query, true)?: false
         }
 
-        Log.d("message test filtered",filteredList.toString() )
         items.clear()
-        Log.d("message test items",items.toString() )
         items.addAll(filteredList)
-        Log.d("message test items af",items.toString() )
         notifyDataSetChanged()
     }
 
 
     fun restoreList() {
-        Log.d("message test original",originalList.toString() )
-        Log.d("message test items af",items.toString() )
-        items = originalList
 
-        Log.d("message test items ls",items.toString() )
+        items.clear()
+        items.addAll(originalList)
         notifyDataSetChanged()
     }
 
@@ -121,11 +115,12 @@ class TeaAdapter (var items: ArrayList<TeaData>, val fragmentTransaction: Fragme
     class MyViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
 
          val teaImage= itemView.findViewById<ImageView>(R.id.teaImage)
+        val teaDate= itemView.findViewById<TextView>(R.id.teaDate)
          val teaName=itemView.findViewById<TextView>(R.id.teaName)
          val teaType= itemView.findViewById<TextView>(R.id.teaType)
          val teaDescription= itemView.findViewById<TextView>(R.id.teaDescription)
-         val teaComment= itemView.findViewById<TextView>(R.id.teaComment)
             val teaRating= itemView.findViewById<RatingBar>(R.id.ratingBar)
+
         val id: String?="null"
 
         val editFragment= FirstFragment()

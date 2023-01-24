@@ -18,6 +18,7 @@
             android:id="@+id/teaList"
             android:layout_width="0dp"
             android:layout_height="0dp"
+            android:elevation="4dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="1.0"
@@ -94,7 +95,6 @@ app:layout_constraintStart_toStartOf="parent">
             android:id="@+id/imageView2"
             android:layout_width="70dp"
             android:layout_height="70dp"
-            android:layout_marginStart="8dp"
             android:background="#0B7A88"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -114,7 +114,8 @@ app:layout_constraintStart_toStartOf="parent">
             app:layout_constraintEnd_toStartOf="@+id/saveButton"
             app:layout_constraintStart_toEndOf="@+id/searchText"
             app:layout_constraintTop_toTopOf="parent"
-            tools:src="@drawable/ic_baseline_search_24" />
+            tools:src="@drawable/ic_baseline_search_24"
+            />
 
         <EditText
             android:id="@+id/searchText"
@@ -127,6 +128,7 @@ app:layout_constraintStart_toStartOf="parent">
             android:ems="10"
             android:hint="@string/search"
             android:minHeight="48dp"
+            android:paddingStart="10dp"
             android:textAlignment="viewStart"
             android:textColor="#000000"
             android:textColorHint="#070303"
@@ -155,7 +157,10 @@ app:layout_constraintStart_toStartOf="parent">
             app:layout_constraintBottom_toBottomOf="@+id/searchText"
             app:layout_constraintEnd_toEndOf="@+id/searchText"
             app:layout_constraintTop_toTopOf="@+id/searchText"
-            app:srcCompat="@drawable/ic_baseline_close_24" />
+            app:srcCompat="@drawable/ic_baseline_close_24"
+            android:background="@drawable/circle"
+            android:scaleX="0.6"
+            android:scaleY="0.6"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

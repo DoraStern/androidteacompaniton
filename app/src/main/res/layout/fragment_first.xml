@@ -117,20 +117,18 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/ratingDetail" />
 
-                <EditText
+                <TextView
                     android:id="@+id/DateAdded"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="20dp"
+                    android:layout_marginTop="16dp"
                     android:layout_marginEnd="16dp"
                     android:ems="10"
-                    android:hint="Date Added"
                     android:inputType="date"
                     android:minHeight="48dp"
+                    android:textSize="18dp"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintHorizontal_bias="0.0"
-                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/dateSetup"
                     app:layout_constraintTop_toBottomOf="@+id/commentSetup" />
 
                 <EditText
@@ -189,6 +187,16 @@
                     app:layout_constraintVertical_bias="0.5"
                     app:useCompatPadding="false"
                     tools:ignore="SpeakableTextPresentCheck" />
+
+                <Button
+                    android:id="@+id/dateSetup"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:text="set date"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/commentSetup" />
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>
