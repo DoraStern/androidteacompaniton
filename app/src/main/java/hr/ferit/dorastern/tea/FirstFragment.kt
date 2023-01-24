@@ -1,7 +1,6 @@
 package hr.ferit.dorastern.tea
 
 
-import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
@@ -11,8 +10,8 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.RatingBar
 import androidx.appcompat.app.AlertDialog
@@ -45,13 +44,15 @@ class FirstFragment : Fragment() {
 
 
         val teaID= arguments?.getString("id")
+        val teaID2= arguments?.getString("id2")
 
-        val imageUrl= view.findViewById<ImageView>(R.id.teaImageSetup)
+
+        val imageUrl= view.findViewById<ImageView>(R.id.imageDetail)
         val teaName= view.findViewById<EditText>(R.id.nameSetup)
         val teaType= view.findViewById<EditText>(R.id.typeSetup)
         val teaDescription=  view.findViewById<EditText>(R.id.descriptionSetup)
         val teaComment= view.findViewById<EditText>(R.id.commentSetup)
-        val teaRating= view.findViewById<RatingBar>(R.id.ratingBarSetup)
+        val teaRating= view.findViewById<RatingBar>(R.id.ratingDetail)
 
 
        // val dateAdded= binding.DateAdded
@@ -61,6 +62,22 @@ class FirstFragment : Fragment() {
 
         if(teaID != null){
             db.collection("TeaDetails").document(teaID).get().addOnSuccessListener { Tea ->
+
+                if(Tea.exists()){
+                    val tea= Tea.toObject(TeaData::class.java)
+
+                    teaName.setText(tea?.name.toString())
+                    teaType.setText(tea?.type.toString())
+                    teaDescription.setText(tea?.description.toString())
+                    teaComment.setText(tea?.comment.toString())
+                    teaRating.rating = tea?.rating?.toFloat() ?: 0.0f
+
+                }
+            }
+        }
+
+        if(teaID2 != null){
+            db.collection("TeaDetails").document(teaID2).get().addOnSuccessListener { Tea ->
 
                 if(Tea.exists()){
                     val tea= Tea.toObject(TeaData::class.java)
@@ -120,19 +137,14 @@ class FirstFragment : Fragment() {
         }
 
 
-        val nextButton= view.findViewById<Button>(R.id.button_first)
+        val nextButton= view.findViewById<ImageButton>(R.id.saveButton)
         nextButton.setOnClickListener {
             saveTea()
 
             val bundle = Bundle()
 
-            bundle.putString("teaName", teaName.text.toString())
-            bundle.putString("teaType", teaType.text.toString())
-            bundle.putString("teaDescription", teaDescription.text.toString() )
-            bundle.putString("teaComment", teaComment.text.toString() )
-            bundle.putString("teaDescription", teaDescription.text.toString() )
-            bundle.putFloat("teaRating", teaRating.rating)
-            //bundle.putString("dateAdded", dateAdded.text.toString())
+            bundle.putString("id", teaID)
+
 
 
             val fragment = SecondFragment()
@@ -140,6 +152,16 @@ class FirstFragment : Fragment() {
 
             val fragmentTransaction: FragmentTransaction? = activity?.supportFragmentManager?.beginTransaction()
             fragmentTransaction?.replace(this.id, fragment)
+            fragmentTransaction?.commit()
+
+        }
+
+        val backButton= view.findViewById<ImageButton>(R.id.backButton)
+        backButton.setOnClickListener{
+
+            val mainFragment= MainFragment()
+            val fragmentTransaction: FragmentTransaction? = activity?.supportFragmentManager?.beginTransaction()
+            fragmentTransaction?.replace(this.id, mainFragment)
             fragmentTransaction?.commit()
 
         }

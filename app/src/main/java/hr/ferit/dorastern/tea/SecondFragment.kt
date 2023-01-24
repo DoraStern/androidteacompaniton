@@ -1,54 +1,99 @@
 package hr.ferit.dorastern.tea
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
-import android.widget.ImageView
-import android.widget.RatingBar
-import android.widget.TextView
+import android.widget.*
 import androidx.fragment.app.FragmentTransaction
-import hr.ferit.dorastern.tea.databinding.FragmentSecondBinding
+import com.google.firebase.firestore.FirebaseFirestore
 
 
 class SecondFragment : Fragment(){
 
-
+    lateinit var db: FirebaseFirestore
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
 
+        db= FirebaseFirestore.getInstance()
+
+        val teaID= arguments?.getString("id")
+
+
         val view =inflater.inflate(R.layout.fragment_second, container, false)
 
-        val bundle = requireArguments()
+
        var teaImage= view.findViewById<ImageView>(R.id.imageDetail)
 
         val teaName= view.findViewById<TextView>(R.id.NameDetail)
-            teaName.text= bundle.getString("teaName")
         val teaType= view.findViewById<TextView>(R.id.typeDetail)
-            teaType.text= bundle.getString("teaType")
         val teaDescription= view.findViewById<TextView>(R.id.descriptionDetail)
-            teaDescription.text= bundle.getString("teaDescription")
         val teaComment= view.findViewById<TextView>(R.id.commentDetail)
-            teaComment.text= bundle.getString("teaComment")
        val teaRating= view.findViewById<RatingBar>(R.id.ratingDetail)
 
-
+        val menuButton= view.findViewById<ImageButton>(R.id.saveButton)
         teaRating.setIsIndicator(true)
-        teaRating.rating = (bundle.getFloat("teaRating"))
+
+
+
+        if(teaID != null){
+            db.collection("TeaDetails").document(teaID).get().addOnSuccessListener { Tea ->
+
+                if(Tea.exists()){
+                    val tea= Tea.toObject(TeaData::class.java)
+
+                    teaName.setText(tea?.name.toString())
+                    teaType.setText(tea?.type.toString())
+                    teaDescription.setText(tea?.description.toString())
+                    teaComment.setText(tea?.comment.toString())
+                    teaRating.rating = tea?.rating?.toFloat() ?: 0.0f
+
+                }
+            }
+
+
+        }
 
 
        // binding.dateDetail.text= bundle.getString("teaDate")
 
-        view.findViewById<Button>(R.id.exitButton).setOnClickListener{
+        view.findViewById<ImageButton>(R.id.backButton).setOnClickListener{
             val fragmentTransaction: FragmentTransaction? = activity?.supportFragmentManager?.beginTransaction()
             fragmentTransaction?.replace(this.id, MainFragment())
             fragmentTransaction?.commit()
+        }
+
+        val popup = PopupMenu(requireContext(), menuButton)
+        popup.inflate(R.menu.basic_menu)
+
+
+        popup.setOnMenuItemClickListener { item ->
+            when (item.itemId) {
+                R.id.option1 -> {
+                 var  bundle=Bundle()
+                    bundle.putString("id2", teaID)
+                    FirstFragment().arguments=bundle
+                    val fragmentTransaction: FragmentTransaction? = activity?.supportFragmentManager?.beginTransaction()
+                    fragmentTransaction?.replace(this.id, FirstFragment())
+                    fragmentTransaction?.commit()
+
+                    true
+
+                }
+                R.id.option2 -> {
+
+                    true
+                }
+                else -> false
+            }
+        }
+
+        menuButton.setOnClickListener{
+            popup.show()
         }
 
         /*

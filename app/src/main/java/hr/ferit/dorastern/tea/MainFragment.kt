@@ -1,25 +1,17 @@
 package hr.ferit.dorastern.tea
 
-import android.content.Intent
 import android.os.Bundle
-import android.text.Editable
-import android.text.TextWatcher
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.PopupMenu
-import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.FragmentTransaction
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.firestore.FirebaseFirestore
-import android.view.MenuItem
-import android.widget.TextView
-import androidx.core.view.isVisible
 
 
 class MainFragment : Fragment() {
@@ -44,15 +36,15 @@ class MainFragment : Fragment() {
         val searchButton= view.findViewById<ImageButton>(R.id.searchButton)
         val editFragment= FirstFragment()
         val addButton= view.findViewById<ImageButton>(R.id.addTeaButton)
+
         searchList=view.findViewById(R.id.teaList)
-        val filterButton= view.findViewById<ImageButton>(R.id.filterButton)
+
+        val filterButton= view.findViewById<ImageButton>(R.id.saveButton)
         var xButton= view.findViewById<ImageButton>(R.id.xButton)
-        //xButton.visibility= View.INVISIBLE
+
 
         val popup = PopupMenu(requireContext(), filterButton)
         popup.inflate(R.menu.filter_menu_options)
-
-
 
 
         filterButton.setOnClickListener{
@@ -64,31 +56,6 @@ class MainFragment : Fragment() {
         val fragmentTransaction: FragmentTransaction? =
             activity?.supportFragmentManager?.beginTransaction()
 
-
-        myadapter=TeaAdapter(oglist, fragmentTransaction)
-
-        popup.setOnMenuItemClickListener { item ->
-            when (item.itemId) {
-                R.id.option1 -> {
-                    oglist.sortBy { it.name  }
-                    true
-
-                }
-                R.id.option2 -> {
-                    oglist.sortBy { it.type }
-                    true
-                }
-                else -> false
-            }
-        }
-
-        addButton?.setOnClickListener{
-
-
-            editFragment.arguments = Bundle()
-            fragmentTransaction?.replace(R.id.fragmentMain, editFragment)
-            fragmentTransaction?.commit()
-        }
 
         db.collection("TeaDetails").get().addOnSuccessListener {
 
@@ -108,6 +75,39 @@ class MainFragment : Fragment() {
             searchList.adapter= myadapter
 
         }
+
+
+        popup.setOnMenuItemClickListener { item ->
+            when (item.itemId) {
+                R.id.option1 -> {
+                    oglist.sortBy { it.name?.lowercase()  }
+                    myadapter.refresh()
+                    true
+
+                }
+                R.id.option2 -> {
+                    oglist.sortBy { it.type?.lowercase() }
+                    myadapter.refresh()
+                    true
+                }
+                R.id.option3 -> {
+                    oglist.sortBy { it.rating }
+                    myadapter.refresh()
+                    true
+                }
+                else -> false
+            }
+        }
+
+        addButton?.setOnClickListener{
+
+
+            editFragment.arguments = Bundle()
+            fragmentTransaction?.replace(R.id.fragmentMain, editFragment)
+            fragmentTransaction?.commit()
+        }
+
+
 
         searchList.layoutManager = LinearLayoutManager(this.context)
         searchList.setHasFixedSize(true)
