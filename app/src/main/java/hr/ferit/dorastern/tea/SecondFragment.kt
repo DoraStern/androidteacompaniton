@@ -1,12 +1,14 @@
 package hr.ferit.dorastern.tea
 
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.*
 import androidx.fragment.app.FragmentTransaction
+import com.bumptech.glide.Glide
 import com.google.firebase.firestore.FirebaseFirestore
 
 
@@ -47,6 +49,11 @@ class SecondFragment : Fragment(){
                 if(Tea.exists()){
                     val tea= Tea.toObject(TeaData::class.java)
 
+                    Glide.with(this)
+                        .load(tea?.imageUrl)
+                        .placeholder(R.drawable.placeholder)
+                        .into(teaImage)
+
                     teaName.setText(tea?.name.toString())
                     teaType.setText(tea?.type.toString())
                     teaDescription.setText(tea?.description.toString())
@@ -60,7 +67,6 @@ class SecondFragment : Fragment(){
         }
 
 
-       // binding.dateDetail.text= bundle.getString("teaDate")
 
         view.findViewById<ImageButton>(R.id.backButton).setOnClickListener{
             val fragmentTransaction: FragmentTransaction? = activity?.supportFragmentManager?.beginTransaction()
@@ -74,9 +80,9 @@ class SecondFragment : Fragment(){
 
         popup.setOnMenuItemClickListener { item ->
             when (item.itemId) {
-                R.id.option1 -> {
-                 var  bundle=Bundle()
-                    bundle.putString("id2", teaID)
+                R.id.editOption -> {
+                 var  bundle = Bundle()
+                    bundle.putString("id", teaID)
                     FirstFragment().arguments=bundle
                     val fragmentTransaction: FragmentTransaction? = activity?.supportFragmentManager?.beginTransaction()
                     fragmentTransaction?.replace(this.id, FirstFragment())
@@ -85,7 +91,18 @@ class SecondFragment : Fragment(){
                     true
 
                 }
-                R.id.option2 -> {
+                R.id.deleteOption -> {
+                    db.collection("TeaDetails").document(teaID!!).delete()
+                        .addOnSuccessListener {
+                            Log.d("YourAdapter", "Item deleted from Firestore")
+                        }
+                        .addOnFailureListener { e ->
+                            Log.w("YourAdapter", "Error deleting item from Firestore", e)
+                        }
+                    val mainFragment= MainFragment()
+                    val fragmentTransaction: FragmentTransaction? = activity?.supportFragmentManager?.beginTransaction()
+                    fragmentTransaction?.replace(this.id, mainFragment)
+                    fragmentTransaction?.commit()
 
                     true
                 }

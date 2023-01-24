@@ -12,6 +12,7 @@ import android.widget.RatingBar
 import android.widget.TextView
 import androidx.fragment.app.FragmentTransaction
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlin.collections.ArrayList
 
@@ -37,6 +38,13 @@ class TeaAdapter (var items: ArrayList<TeaData>, val fragmentTransaction: Fragme
         holder.teaRating.rating=currentItem.rating?.toFloat()?:0.0f
         holder.teaDate.setText(currentItem?.date)
 
+        Glide.with(holder.teaImage.context)
+            .load(items[position].imageUrl)
+            .placeholder(R.drawable.placeholder)
+            .into(holder.teaImage)
+
+
+
         val popup = PopupMenu(holder.menuButton.context, holder.menuButton)
         popup.inflate(R.menu.basic_menu)
 
@@ -47,7 +55,7 @@ class TeaAdapter (var items: ArrayList<TeaData>, val fragmentTransaction: Fragme
 
         popup.setOnMenuItemClickListener { item ->
             when (item.itemId) {
-                R.id.option1-> {
+                R.id.editOption-> {
                     val sendBundle= Bundle()
                     sendBundle.putString("id", currentItem.id)
                     holder.editFragment.arguments=sendBundle
@@ -55,11 +63,12 @@ class TeaAdapter (var items: ArrayList<TeaData>, val fragmentTransaction: Fragme
                     fragmentTransaction?.commit()
                     true
                 }
-                R.id.option2 -> {
+                R.id.deleteOption -> {
                     val documentId = items[position].id
 
                     items.removeAt(position)
                     notifyItemRemoved(position)
+
 
                     db.collection("TeaDetails").document(documentId!!).delete()
                         .addOnSuccessListener {

@@ -23,9 +23,4 @@ class MainActivity : AppCompatActivity() {
 
         }
 
-
-
-
-
-
 }

@@ -11,17 +11,12 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
-import android.widget.EditText
-import android.widget.ImageButton
-import android.widget.ImageView
-import android.widget.RatingBar
-import android.widget.TextView
+import android.widget.*
 import androidx.appcompat.app.AlertDialog
 
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentTransaction
-import androidx.fragment.app.findFragment
+import com.bumptech.glide.Glide
 import com.google.firebase.firestore.FirebaseFirestore
 import java.text.SimpleDateFormat
 import java.util.*
@@ -47,10 +42,10 @@ class FirstFragment : Fragment() {
         val view=inflater.inflate(R.layout.fragment_first, container, false)
 
         val teaID= arguments?.getString("id")
-        val teaID2= arguments?.getString("id2")
 
+        val imageView=view.findViewById<ImageView>(R.id.imageDetail)
 
-        val imageUrl= view.findViewById<ImageView>(R.id.imageDetail)
+        val imageUrl= view.findViewById<EditText>(R.id.imageSetup)
 
         val teaName= view.findViewById<EditText>(R.id.nameSetup)
         val teaType= view.findViewById<EditText>(R.id.typeSetup)
@@ -59,9 +54,59 @@ class FirstFragment : Fragment() {
         val teaRating= view.findViewById<RatingBar>(R.id.ratingDetail)
         val dateBtn=view.findViewById<Button>(R.id.dateSetup)
 
-         dateText= view.findViewById<TextView>(R.id.DateAdded)
-        dateText.visibility= View.INVISIBLE
+         dateText= view.findViewById(R.id.DateAdded)
 
+
+        val popup = PopupMenu(requireContext(), teaType)
+        popup.inflate(R.menu.tea_type_menu)
+
+//set tea type
+        popup.setOnMenuItemClickListener { item ->
+            when (item.itemId) {
+                R.id.editOption -> {
+                    teaType.setText(item.title.toString())
+                    true
+
+                }
+                R.id.deleteOption -> {
+                    teaType.setText(item.title.toString())
+                    true
+                }
+                R.id.option3 -> {
+                    teaType.setText(item.title.toString())
+                    true
+
+                }
+                R.id.option4 -> {
+                    teaType.setText(item.title.toString())
+                    true
+                }
+                R.id.option5 -> {
+                    teaType.setText(item.title.toString())
+                    true
+
+                }
+                R.id.option6 -> {
+                    teaType.setText(item.title.toString())
+                    true
+                }
+                R.id.option7 -> {
+                    teaType.setText(item.title.toString())
+                    true
+
+                }
+
+                else -> false
+
+            }
+        }
+
+        teaType.setOnClickListener{
+            popup.show()
+        }
+
+
+//set date
         dateBtn.setOnClickListener {
             val calendar = Calendar.getInstance()
             val year = calendar.get(Calendar.YEAR)
@@ -76,7 +121,7 @@ class FirstFragment : Fragment() {
                 }, year, month, day)
             datePickerDialog.show()
 
-            dateText.visibility= View.VISIBLE
+
         }
        // val dateAdded= binding.DateAdded
         db= FirebaseFirestore.getInstance()
@@ -94,38 +139,27 @@ class FirstFragment : Fragment() {
                     teaDescription.setText(tea?.description.toString())
                     teaComment.setText(tea?.comment.toString())
                     teaRating.rating = tea?.rating?.toFloat() ?: 0.0f
-
-                }
-            }
-        }
-
-        if(teaID2 != null){
-            db.collection("TeaDetails").document(teaID2).get().addOnSuccessListener { Tea ->
-
-                if(Tea.exists()){
-                    val tea= Tea.toObject(TeaData::class.java)
-
-                    teaName.setText(tea?.name.toString())
-                    teaType.setText(tea?.type.toString())
-                    teaDescription.setText(tea?.description.toString())
-                    teaComment.setText(tea?.comment.toString())
-                    teaRating.rating = tea?.rating?.toFloat() ?: 0.0f
                     dateText.setText(tea?.date.toString())
+                    imageUrl.setText(tea?.imageUrl.toString())
+
+                    Glide.with(this)
+                        .load(tea?.imageUrl)
+                        .placeholder(R.drawable.placeholder)
+                        .into(imageView)
                 }
             }
-
-
         }
+
+
 
         fun getTea(): TeaData{
             val tea=TeaData()
 
-            tea.imageUrl= teaName.text.toString()
+            tea.imageUrl= imageUrl.text.toString()
             tea.name=teaName.text.toString()
             tea.type=teaType.text.toString()
             tea.description=teaDescription.text.toString()
             tea.comment= teaComment.text.toString()
-            //tea.ingerdients=
             tea.rating= teaRating.rating.toDouble()
             tea.date= dateText.text.toString()
 
@@ -162,7 +196,6 @@ class FirstFragment : Fragment() {
         val nextButton= view.findViewById<ImageButton>(R.id.saveButton)
         nextButton.setOnClickListener {
             saveTea()
-
             val bundle = Bundle()
             bundle.putString("id", teaID)
 
@@ -181,56 +214,7 @@ class FirstFragment : Fragment() {
             val fragmentTransaction: FragmentTransaction? = activity?.supportFragmentManager?.beginTransaction()
             fragmentTransaction?.replace(this.id, mainFragment)
             fragmentTransaction?.commit()
-
         }
         return view
     }
-
-    private fun showPictureDialog() {
-        val pictureDialog = AlertDialog.Builder(requireContext())
-        pictureDialog.setTitle("Select Action")
-        val pictureDialogItems = arrayOf("Select photo from gallery", "Capture photo from camera", "Input url")
-        pictureDialog.setItems(pictureDialogItems
-        ) { _, which ->
-            when (which) {
-                0 -> choosePhotoFromGallery()
-               // 1 -> takePhotoFromCamera()
-                1 -> inputUrl()
-            }
-        }
-        pictureDialog.show()
-    }
-    private fun choosePhotoFromGallery() {
-        val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
-        intent.type = "image/*"
-       startActivityForResult(intent, GALLERY_REQUEST_CODE)
-    }
-
-    /*private fun takePhotoFromCamera() {
-        Intent(MediaStore.ACTION_IMAGE_CAPTURE).also { takePictureIntent ->
-            takePictureIntent.resolveActivity(activity?.packageManager)?.also {
-                startActivityForResult(takePictureIntent, CAMERA_REQUEST_CODE)
-            }
-        }
-    }*/
-    private fun inputUrl() {
-        val builder = AlertDialog.Builder(requireContext())
-        builder.setTitle("Enter Image URL")
-
-        // Set up the input
-        val input = EditText(requireContext())
-        // Specify the type of input expected
-        input.inputType = InputType.TYPE_CLASS_TEXT
-
-        builder.setView(input)
-
-        // Set up the buttons
-        builder.setPositiveButton("OK", DialogInterface.OnClickListener { _, _ ->
-            val imageUrl = input.text.toString()
-        })
-    }
-
-
-
-
 }

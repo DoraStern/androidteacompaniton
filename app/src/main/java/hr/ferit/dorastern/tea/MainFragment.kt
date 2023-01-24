@@ -14,7 +14,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.firestore.FirebaseFirestore
 
 class MainFragment : Fragment() {
-    private  lateinit var searchList: RecyclerView
+    private  lateinit var teaList: RecyclerView
     private lateinit var oglist: ArrayList<TeaData>
    private  lateinit var db : FirebaseFirestore
 
@@ -25,16 +25,17 @@ class MainFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
 
-        oglist = arrayListOf<TeaData>()
+        oglist = arrayListOf()
         val view=inflater.inflate(R.layout.fragment_main, container, false)
 
         db= FirebaseFirestore.getInstance()
+
 
         val searchButton= view.findViewById<ImageButton>(R.id.searchButton)
         val editFragment= FirstFragment()
         val addButton= view.findViewById<ImageButton>(R.id.addTeaButton)
 
-        searchList=view.findViewById(R.id.teaList)
+        teaList=view.findViewById(R.id.teaList)
 
         val filterButton= view.findViewById<ImageButton>(R.id.saveButton)
         var xButton= view.findViewById<ImageButton>(R.id.xButton)
@@ -63,18 +64,18 @@ class MainFragment : Fragment() {
             }
             myadapter=TeaAdapter(oglist, fragmentTransaction)
 
-            searchList.adapter= myadapter
+            teaList.adapter= myadapter
 
         }
 
         popup.setOnMenuItemClickListener { item ->
             when (item.itemId) {
-                R.id.option1 -> {
+                R.id.editOption -> {
                     oglist.sortBy { it.name?.lowercase()  }
                     myadapter.refresh()
                     true
                 }
-                R.id.option2 -> {
+                R.id.deleteOption -> {
                     oglist.sortBy { it.type?.lowercase() }
                     myadapter.refresh()
                     true
@@ -96,8 +97,8 @@ class MainFragment : Fragment() {
             fragmentTransaction?.commit()
         }
 
-        searchList.layoutManager = LinearLayoutManager(this.context)
-        searchList.setHasFixedSize(true)
+        teaList.layoutManager = LinearLayoutManager(this.context)
+        teaList.setHasFixedSize(true)
 
             xButton.setOnClickListener{
                 searchText.setText("")
@@ -112,6 +113,8 @@ class MainFragment : Fragment() {
                 myadapter.restoreList()
             }
         }
+
+
         return view
     }
 }
