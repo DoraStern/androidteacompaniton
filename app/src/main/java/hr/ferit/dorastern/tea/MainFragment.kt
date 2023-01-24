@@ -33,9 +33,10 @@ class MainFragment : Fragment() {
 
         val searchButton= view.findViewById<ImageButton>(R.id.searchButton)
         val editFragment= FirstFragment()
+
         val addButton= view.findViewById<ImageButton>(R.id.addTeaButton)
 
-        teaList=view.findViewById(R.id.teaList)
+        teaList = view.findViewById(R.id.teaList)
 
         val filterButton= view.findViewById<ImageButton>(R.id.saveButton)
         var xButton= view.findViewById<ImageButton>(R.id.xButton)
@@ -43,9 +44,9 @@ class MainFragment : Fragment() {
         val popup = PopupMenu(requireContext(), filterButton)
         popup.inflate(R.menu.filter_menu_options)
 
-        filterButton.setOnClickListener{
-            popup.show()
-        }
+        filterButton.setOnClickListener{ popup.show() }
+
+
         val searchText= view.findViewById<EditText>(R.id.searchText)
 
         val fragmentTransaction: FragmentTransaction? =
@@ -70,12 +71,12 @@ class MainFragment : Fragment() {
 
         popup.setOnMenuItemClickListener { item ->
             when (item.itemId) {
-                R.id.editOption -> {
+                R.id.option1 -> {
                     oglist.sortBy { it.name?.lowercase()  }
                     myadapter.refresh()
                     true
                 }
-                R.id.deleteOption -> {
+                R.id.option2 -> {
                     oglist.sortBy { it.type?.lowercase() }
                     myadapter.refresh()
                     true
@@ -89,10 +90,9 @@ class MainFragment : Fragment() {
                     false
             }
         }
+
+
         addButton?.setOnClickListener{
-
-
-            editFragment.arguments = Bundle()
             fragmentTransaction?.replace(R.id.fragmentMain, editFragment)
             fragmentTransaction?.commit()
         }

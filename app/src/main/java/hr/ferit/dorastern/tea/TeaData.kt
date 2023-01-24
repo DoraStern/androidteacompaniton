@@ -10,7 +10,6 @@ data class TeaData(
     var type: String?=null,
     var comment: String?= "No comment",
     var rating: Double? = null,
-    var ingerdients: Array<String>?= null,
     var date: String?="Not defined",
 
 

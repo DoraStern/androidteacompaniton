@@ -22,9 +22,6 @@ import java.text.SimpleDateFormat
 import java.util.*
 
 
-/**
- * A simple [Fragment] subclass as the default destination in the navigation.
- */
 class FirstFragment : Fragment() {
 
     private val GALLERY_REQUEST_CODE=0
@@ -32,7 +29,9 @@ class FirstFragment : Fragment() {
     // This property is only valid between onCreateView and
     // onDestroyView.
     private lateinit var dateText: TextView
+
     private val dateFormat = SimpleDateFormat("dd.MM.yyyy.", Locale.getDefault())
+
     lateinit var db: FirebaseFirestore
 
     override fun onCreateView(
@@ -42,6 +41,7 @@ class FirstFragment : Fragment() {
         val view=inflater.inflate(R.layout.fragment_first, container, false)
 
         val teaID= arguments?.getString("id")
+        val bundle=requireArguments()
 
         val imageView=view.findViewById<ImageView>(R.id.imageDetail)
 
@@ -63,12 +63,12 @@ class FirstFragment : Fragment() {
 //set tea type
         popup.setOnMenuItemClickListener { item ->
             when (item.itemId) {
-                R.id.editOption -> {
+                R.id.option1 -> {
                     teaType.setText(item.title.toString())
                     true
 
                 }
-                R.id.deleteOption -> {
+                R.id.option2 -> {
                     teaType.setText(item.title.toString())
                     true
                 }
@@ -123,10 +123,8 @@ class FirstFragment : Fragment() {
 
 
         }
-       // val dateAdded= binding.DateAdded
+
         db= FirebaseFirestore.getInstance()
-
-
 
         if(teaID != null){
             db.collection("TeaDetails").document(teaID).get().addOnSuccessListener { Tea ->
@@ -150,8 +148,6 @@ class FirstFragment : Fragment() {
             }
         }
 
-
-
         fun getTea(): TeaData{
             val tea=TeaData()
 
@@ -162,7 +158,6 @@ class FirstFragment : Fragment() {
             tea.comment= teaComment.text.toString()
             tea.rating= teaRating.rating.toDouble()
             tea.date= dateText.text.toString()
-
 
             return tea
         }
@@ -193,7 +188,7 @@ class FirstFragment : Fragment() {
             }
         }
 
-        val nextButton= view.findViewById<ImageButton>(R.id.saveButton)
+        val nextButton = view.findViewById<ImageButton>(R.id.saveButton)
         nextButton.setOnClickListener {
             saveTea()
             val bundle = Bundle()

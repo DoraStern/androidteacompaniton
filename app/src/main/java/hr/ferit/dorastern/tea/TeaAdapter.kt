@@ -49,8 +49,7 @@ class TeaAdapter (var items: ArrayList<TeaData>, val fragmentTransaction: Fragme
         popup.inflate(R.menu.basic_menu)
 
 
-        holder.menuButton.setOnClickListener{
-           popup.show()
+        holder.menuButton.setOnClickListener{ popup.show()
         }
 
         popup.setOnMenuItemClickListener { item ->
@@ -85,6 +84,15 @@ class TeaAdapter (var items: ArrayList<TeaData>, val fragmentTransaction: Fragme
             }
         }
 
+
+        holder.itemView.setOnClickListener {
+            val sendBundle= Bundle()
+            sendBundle.putString("id", currentItem.id)
+            holder.detailFragment.arguments=sendBundle
+            fragmentTransaction?.replace(R.id.fragmentMain,holder.detailFragment)
+            fragmentTransaction?.commit()
+        }
+
     }
 
     override fun getItemCount(): Int {
@@ -97,7 +105,6 @@ class TeaAdapter (var items: ArrayList<TeaData>, val fragmentTransaction: Fragme
         val filteredList = items.filter {
             it.name?.contains(query, true) ?: false || it.type?.contains(query, true)?: false
         }
-
         items.clear()
         items.addAll(filteredList)
         notifyDataSetChanged()
@@ -105,7 +112,6 @@ class TeaAdapter (var items: ArrayList<TeaData>, val fragmentTransaction: Fragme
 
 
     fun restoreList() {
-
         items.clear()
         items.addAll(originalList)
         notifyDataSetChanged()
@@ -115,11 +121,6 @@ class TeaAdapter (var items: ArrayList<TeaData>, val fragmentTransaction: Fragme
         notifyDataSetChanged()
 
     }
-
-
-
-
-
 
     class MyViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
 
@@ -133,11 +134,8 @@ class TeaAdapter (var items: ArrayList<TeaData>, val fragmentTransaction: Fragme
         val id: String?="null"
 
         val editFragment= FirstFragment()
+        val detailFragment= SecondFragment()
         val menuButton= itemView.findViewById<ImageButton>(R.id.menuButton)
-
-
-
-
 
 
     }

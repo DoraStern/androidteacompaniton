@@ -63,10 +63,7 @@ class SecondFragment : Fragment(){
                 }
             }
 
-
         }
-
-
 
         view.findViewById<ImageButton>(R.id.backButton).setOnClickListener{
             val fragmentTransaction: FragmentTransaction? = activity?.supportFragmentManager?.beginTransaction()
@@ -80,16 +77,19 @@ class SecondFragment : Fragment(){
 
         popup.setOnMenuItemClickListener { item ->
             when (item.itemId) {
-                R.id.editOption -> {
-                 var  bundle = Bundle()
+                R.id.editOption->{
+
+                    val bundle= Bundle()
                     bundle.putString("id", teaID)
-                    FirstFragment().arguments=bundle
+
+                    val fragment = FirstFragment()
+                    fragment.arguments= bundle
+
                     val fragmentTransaction: FragmentTransaction? = activity?.supportFragmentManager?.beginTransaction()
-                    fragmentTransaction?.replace(this.id, FirstFragment())
+                    fragmentTransaction?.replace(this.id, fragment)
                     fragmentTransaction?.commit()
 
                     true
-
                 }
                 R.id.deleteOption -> {
                     db.collection("TeaDetails").document(teaID!!).delete()
