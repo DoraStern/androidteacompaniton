@@ -1,8 +1,5 @@
 package hr.ferit.dorastern.tea
 
-import android.content.Context
-import android.content.Intent
-import android.graphics.drawable.BitmapDrawable
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -11,17 +8,17 @@ import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.core.content.ContextCompat.startActivity
 import androidx.fragment.app.FragmentTransaction
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
 import com.google.firebase.firestore.FirebaseFirestore
+import java.util.*
+import kotlin.collections.ArrayList
 
 
-class TeaAdapter (val items: ArrayList<TeaData>, val fragmentTransaction: FragmentTransaction?): RecyclerView.Adapter<TeaAdapter.MyViewHolder>(){
+class TeaAdapter (var items: ArrayList<TeaData>, val fragmentTransaction: FragmentTransaction?): RecyclerView.Adapter<TeaAdapter.MyViewHolder>(){
 
     private  lateinit var db : FirebaseFirestore
-
+    private val originalList= items
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
 
@@ -66,17 +63,42 @@ class TeaAdapter (val items: ArrayList<TeaData>, val fragmentTransaction: Fragme
 
 
 
+
     }
 
     override fun getItemCount(): Int {
         return items.size
     }
 
-    fun removeItem(index: Int) {
-        items.removeAt(index)
-        notifyItemRemoved(index)
-        notifyItemRangeChanged(index, items.size)
+    fun filterItems(query: String) {
+    Log.d("message test items",items.toString() )
+
+        val filteredList = items.filter {
+            it.name?.contains(query, true) ?: false
+        }
+
+        Log.d("message test filtered",filteredList.toString() )
+        items.clear()
+        Log.d("message test items",items.toString() )
+        items.addAll(filteredList)
+        Log.d("message test items af",items.toString() )
+        notifyDataSetChanged()
     }
+
+
+    fun restoreList() {
+        Log.d("message test original",originalList.toString() )
+        Log.d("message test items af",items.toString() )
+        items = originalList
+
+        Log.d("message test items ls",items.toString() )
+        notifyDataSetChanged()
+    }
+
+
+
+
+
 
     class MyViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
 
