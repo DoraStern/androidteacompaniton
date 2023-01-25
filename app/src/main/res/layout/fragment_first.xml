@@ -72,7 +72,8 @@
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:paddingBottom="20dp">
 
                 <TextView
                     android:id="@+id/comment"
@@ -92,11 +93,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:layout_marginTop="16dp"
-                    android:layout_marginEnd="16dp"
                     android:ems="10"
                     android:minHeight="48dp"
                     android:text="No description"
-                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/xDescription"
                     app:layout_constraintStart_toEndOf="@+id/description"
                     app:layout_constraintTop_toBottomOf="@+id/typeSetup" />
 
@@ -104,15 +104,16 @@
                     android:id="@+id/xDescription"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="16dp"
                     android:alpha="0.7"
                     android:background="@drawable/circle"
+                    android:paddingLeft="5dp"
                     android:scaleX="0.4"
                     android:scaleY="0.4"
                     android:visibility="visible"
                     app:layout_constraintBottom_toBottomOf="@+id/descriptionSetup"
-                    app:layout_constraintEnd_toEndOf="@+id/descriptionSetup"
-                    app:layout_constraintTop_toBottomOf="@+id/typeSetup"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/descriptionSetup"
                     app:srcCompat="@drawable/ic_baseline_close_24" />
 
                 <RatingBar
@@ -134,11 +135,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:layout_marginTop="16dp"
-                    android:layout_marginEnd="16dp"
                     android:ems="10"
                     android:minHeight="48dp"
                     android:text="No comment"
-                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/xComment"
                     app:layout_constraintStart_toEndOf="@+id/comment"
                     app:layout_constraintTop_toBottomOf="@+id/ratingDetail" />
 
@@ -146,13 +146,15 @@
                     android:id="@+id/xComment"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
+                    android:layout_marginEnd="16dp"
                     android:alpha="0.7"
                     android:background="@drawable/circle"
+                    android:paddingLeft="5dp"
                     android:scaleX="0.4"
                     android:scaleY="0.4"
                     android:visibility="visible"
                     app:layout_constraintBottom_toBottomOf="@+id/commentSetup"
-                    app:layout_constraintEnd_toEndOf="@+id/commentSetup"
+                    app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/commentSetup"
                     app:srcCompat="@drawable/ic_baseline_close_24" />
 
@@ -166,6 +168,7 @@
                     android:gravity="center_horizontal|center_vertical"
                     android:inputType="date"
                     android:minHeight="48dp"
+                    android:text="No date"
                     android:textAlignment="center"
                     android:textSize="18dp"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -178,7 +181,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:layout_marginTop="16dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginEnd="56dp"
                     android:clickable="true"
                     android:editable="false"
                     android:ems="10"
@@ -204,11 +207,11 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:layout_marginTop="32dp"
-                    android:layout_marginEnd="16dp"
                     android:ems="10"
+                    android:maxLength="30"
                     android:minHeight="48dp"
                     android:text="No name"
-                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/xName"
                     app:layout_constraintStart_toEndOf="@+id/name"
                     app:layout_constraintTop_toBottomOf="@+id/imageDetail" />
 
@@ -216,13 +219,15 @@
                     android:id="@+id/xName"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
+                    android:layout_marginEnd="16dp"
                     android:alpha="0.7"
                     android:background="@drawable/circle"
+                    android:paddingLeft="5dp"
                     android:scaleX="0.4"
                     android:scaleY="0.4"
                     android:visibility="visible"
                     app:layout_constraintBottom_toBottomOf="@+id/nameSetup"
-                    app:layout_constraintEnd_toEndOf="@+id/nameSetup"
+                    app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/nameSetup"
                     app:srcCompat="@drawable/ic_baseline_close_24" />
 
@@ -244,10 +249,9 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:layout_marginTop="16dp"
-                    android:layout_marginEnd="16dp"
                     android:ems="10"
                     android:minHeight="48dp"
-                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/xUrl"
                     app:layout_constraintStart_toEndOf="@+id/url"
                     app:layout_constraintTop_toBottomOf="@+id/nameSetup" />
 
@@ -255,16 +259,16 @@
                     android:id="@+id/xUrl"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginBottom="16dp"
+                    android:layout_marginEnd="16dp"
                     android:alpha="0.7"
                     android:background="@drawable/circle"
+                    android:paddingLeft="5dp"
                     android:scaleX="0.4"
                     android:scaleY="0.4"
                     android:visibility="visible"
-                    app:layout_constraintBottom_toTopOf="@+id/typeSetup"
-                    app:layout_constraintEnd_toEndOf="@+id/imageSetup"
-                    app:layout_constraintTop_toBottomOf="@+id/nameSetup"
+                    app:layout_constraintBottom_toBottomOf="@+id/imageSetup"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/imageSetup"
                     app:srcCompat="@drawable/ic_baseline_close_24" />
 
                 <TextView

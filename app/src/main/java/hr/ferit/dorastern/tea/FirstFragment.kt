@@ -20,12 +20,10 @@ import java.util.*
 
 class FirstFragment : Fragment() {
 
-
-    // This property is only valid between onCreateView and
-    // onDestroyView.
     private lateinit var dateText: TextView
 
     private val dateFormat = SimpleDateFormat("dd.MM.yyyy.", Locale.getDefault())
+
 
     lateinit var db: FirebaseFirestore
 
@@ -34,8 +32,6 @@ class FirstFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         val view=inflater.inflate(R.layout.fragment_first, container, false)
-
-
 
         var teaID= arguments?.getString("id")
 
@@ -53,8 +49,6 @@ class FirstFragment : Fragment() {
         val dateBtn=view.findViewById<Button>(R.id.dateSetup)
 
          dateText= view.findViewById(R.id.DateAdded)
-
-
 
         fun deleteFromEditText(){
           view.findViewById<ImageButton>(R.id.xName).setOnClickListener{
@@ -128,7 +122,6 @@ class FirstFragment : Fragment() {
             popup.show()
         }
 
-
 //set date
         dateBtn.setOnClickListener {
             val calendar = Calendar.getInstance()
@@ -142,12 +135,10 @@ class FirstFragment : Fragment() {
                     selectedDate.set(selectedYear, selectedMonth, selectedDay)
                     dateText.text = dateFormat.format(selectedDate.time)
                 }, year, month, day)
+
+
             datePickerDialog.show()
-
-
         }
-
-
 
         if(teaID != null){
             db.collection("TeaDetails").document(teaID).get().addOnSuccessListener { Tea ->
@@ -171,7 +162,6 @@ class FirstFragment : Fragment() {
 
             }
         }
-
         fun getTea(): TeaData{
             val tea=TeaData()
 
@@ -182,7 +172,6 @@ class FirstFragment : Fragment() {
             tea.comment= teaComment.text.toString()
             tea.rating= teaRating.rating.toDouble()
             tea.date= dateText.text.toString()
-
 
             return tea
         }
@@ -201,8 +190,6 @@ class FirstFragment : Fragment() {
                 "date" to tea?.date,
                 )
 
-
-
             if (teaID != null){
                 db.collection("TeaDetails").document(teaID)
                     .set(teaMap)
@@ -210,15 +197,10 @@ class FirstFragment : Fragment() {
 
                         Log.d("tag","DocumentSnapshot successfully written!") }
                     .addOnFailureListener{e -> Log.w("tag", "Error writing document", e)}
-
-
             }
-
             else{
                 db.collection("TeaDetails").add(teaMap)
                     .addOnSuccessListener{
-
-
                     }
             }
         }
@@ -233,8 +215,6 @@ class FirstFragment : Fragment() {
 
             saveTea()
 
-
-
         val fragmentTransaction: FragmentTransaction? =
         activity?.supportFragmentManager?.beginTransaction()
         fragmentTransaction?.replace(this.id, MainFragment())
@@ -242,14 +222,8 @@ class FirstFragment : Fragment() {
 }
             else{
                 Toast.makeText(requireContext(), "Please fill in the name field", Toast.LENGTH_SHORT).show()
-
             }
-
-
-
-
         }
-
 
         val backButton= view.findViewById<ImageButton>(R.id.backButton)
         backButton.setOnClickListener{
