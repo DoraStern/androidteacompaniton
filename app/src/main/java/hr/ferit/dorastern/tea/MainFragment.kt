@@ -39,7 +39,7 @@ class MainFragment : Fragment() {
         teaList = view.findViewById(R.id.teaList)
 
         val filterButton= view.findViewById<ImageButton>(R.id.saveButton)
-        var xButton= view.findViewById<ImageButton>(R.id.xButton)
+        val xButton= view.findViewById<ImageButton>(R.id.xButton)
 
         val popup = PopupMenu(requireContext(), filterButton)
         popup.inflate(R.menu.filter_menu_options)

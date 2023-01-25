@@ -30,7 +30,8 @@ class TeaAdapter (var items: ArrayList<TeaData>, val fragmentTransaction: Fragme
         return MyViewHolder(itemView)
     }
 
-    override fun onBindViewHolder(holder: MyViewHolder, position: Int) {        val currentItem:TeaData= items[position]
+    override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
+        val currentItem:TeaData= items[position]
 
         holder.teaName.setText(currentItem.name)
         holder.teaType.setText(currentItem.type)

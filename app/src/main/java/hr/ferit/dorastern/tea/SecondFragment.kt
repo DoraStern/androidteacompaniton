@@ -25,6 +25,7 @@ class SecondFragment : Fragment(){
 
         val teaID= arguments?.getString("id")
 
+        val bundle=requireArguments()
 
         val view =inflater.inflate(R.layout.fragment_second, container, false)
 

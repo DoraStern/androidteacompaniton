@@ -2,17 +2,13 @@ package hr.ferit.dorastern.tea
 
 
 import android.app.DatePickerDialog
-import android.content.DialogInterface
-import android.content.Intent
 import android.os.Bundle
-import android.provider.MediaStore
-import android.text.InputType
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.*
-import androidx.appcompat.app.AlertDialog
+
 
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentTransaction
@@ -24,8 +20,7 @@ import java.util.*
 
 class FirstFragment : Fragment() {
 
-    private val GALLERY_REQUEST_CODE=0
-    private val CAMERA_REQUEST_CODE=1
+
     // This property is only valid between onCreateView and
     // onDestroyView.
     private lateinit var dateText: TextView
@@ -40,13 +35,16 @@ class FirstFragment : Fragment() {
     ): View? {
         val view=inflater.inflate(R.layout.fragment_first, container, false)
 
-        val teaID= arguments?.getString("id")
-        val bundle=requireArguments()
+
+
+        var teaID= arguments?.getString("id")
+
+        var newId=teaID
+        val bundle=Bundle()
+        db= FirebaseFirestore.getInstance()
 
         val imageView=view.findViewById<ImageView>(R.id.imageDetail)
-
         val imageUrl= view.findViewById<EditText>(R.id.imageSetup)
-
         val teaName= view.findViewById<EditText>(R.id.nameSetup)
         val teaType= view.findViewById<EditText>(R.id.typeSetup)
         val teaDescription=  view.findViewById<EditText>(R.id.descriptionSetup)
@@ -124,7 +122,7 @@ class FirstFragment : Fragment() {
 
         }
 
-        db= FirebaseFirestore.getInstance()
+
 
         if(teaID != null){
             db.collection("TeaDetails").document(teaID).get().addOnSuccessListener { Tea ->
@@ -137,7 +135,7 @@ class FirstFragment : Fragment() {
                     teaDescription.setText(tea?.description.toString())
                     teaComment.setText(tea?.comment.toString())
                     teaRating.rating = tea?.rating?.toFloat() ?: 0.0f
-                    dateText.setText(tea?.date.toString())
+                    dateText.text = tea?.date.toString()
                     imageUrl.setText(tea?.imageUrl.toString())
 
                     Glide.with(this)
@@ -145,6 +143,7 @@ class FirstFragment : Fragment() {
                         .placeholder(R.drawable.placeholder)
                         .into(imageView)
                 }
+
             }
         }
 
@@ -159,6 +158,7 @@ class FirstFragment : Fragment() {
             tea.rating= teaRating.rating.toDouble()
             tea.date= dateText.text.toString()
 
+
             return tea
         }
 
@@ -169,30 +169,47 @@ class FirstFragment : Fragment() {
             val teaMap= hashMapOf(
                 "name" to tea.name,
                 "type" to tea.type,
-                "description" to tea.description,
-                "comment" to tea.comment,
+                "description" to tea?.description,
+                "comment" to tea?.comment,
                 "imageUrl" to tea.imageUrl,
                 "rating" to tea.rating,
-                "date" to tea.date,
-
+                "date" to tea?.date,
                 )
+
+
 
             if (teaID != null){
                 db.collection("TeaDetails").document(teaID)
                     .set(teaMap)
                     .addOnSuccessListener { Log.d("tag","DocumentSnapshot successfully written!") }
                     .addOnFailureListener{e -> Log.w("tag", "Error writing document", e)}
+
+
+                bundle.putString("id", teaID)
+
             }
+
             else{
                 db.collection("TeaDetails").add(teaMap)
+                    .addOnSuccessListener{
+                        documentReference ->
+                        var id = documentReference?.id
+                        Log.d("TEAID VALUE", id.toString())
+                        bundle.putString("id", id)
+
+                        SecondFragment().arguments=bundle
+
+                    }
+
+
             }
+
         }
 
         val nextButton = view.findViewById<ImageButton>(R.id.saveButton)
+
         nextButton.setOnClickListener {
             saveTea()
-            val bundle = Bundle()
-            bundle.putString("id", teaID)
 
             val fragment = SecondFragment()
             fragment.arguments= bundle
@@ -200,8 +217,9 @@ class FirstFragment : Fragment() {
             val fragmentTransaction: FragmentTransaction? = activity?.supportFragmentManager?.beginTransaction()
             fragmentTransaction?.replace(this.id, fragment)
             fragmentTransaction?.commit()
-
         }
+
+
         val backButton= view.findViewById<ImageButton>(R.id.backButton)
         backButton.setOnClickListener{
 

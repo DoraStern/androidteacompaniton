@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/option1"
+        android:title="Green" />
+    <item
+        android:id="@+id/option2"
+        android:title="Black" />
+
+    <item
+        android:id="@+id/option3"
+        android:title="Herbal" />
+
+    <item
+        android:id="@+id/option4"
+        android:title="Oolong " />
+
+    <item
+        android:id="@+id/option5"
+        android:title="White" />
+
+    <item
+        android:id="@+id/option6"
+        android:title="Pu-erh " />
+
+    <item
+        android:id="@+id/option7"
+        android:title="Fruit" />
+
+</menu>
