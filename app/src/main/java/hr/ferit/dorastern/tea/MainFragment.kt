@@ -11,6 +11,7 @@ import android.widget.PopupMenu
 import androidx.fragment.app.FragmentTransaction
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.firebase.firestore.FirebaseFirestore
 
 class MainFragment : Fragment() {
@@ -34,7 +35,7 @@ class MainFragment : Fragment() {
         val searchButton= view.findViewById<ImageButton>(R.id.searchButton)
         val editFragment= FirstFragment()
 
-        val addButton= view.findViewById<ImageButton>(R.id.addTeaButton)
+        val addButton= view.findViewById<FloatingActionButton>(R.id.addTeaButton)
 
         teaList = view.findViewById(R.id.teaList)
 

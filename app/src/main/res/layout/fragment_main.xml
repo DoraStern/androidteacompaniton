@@ -9,7 +9,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@+id/bottomNavBar"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/topNavBar">
@@ -26,60 +26,23 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.0" />
 
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/addTeaButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="24dp"
+            android:layout_marginBottom="24dp"
+            android:clickable="true"
+            android:foreground="@drawable/ic_baseline_add_24"
+            android:foregroundTint="#FFFFFF"
+            android:scaleX="0.8"
+            android:scaleY="0.8"
+            app:backgroundTint="#0B7A88"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:srcCompat="@drawable/ic_baseline_add_24" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-android:id="@+id/bottomNavBar"
-android:layout_width="0dp"
-android:layout_height="70dp"
-android:background="#08707E"
-android:backgroundTint="#0B7A88"
-app:layout_constraintBottom_toBottomOf="parent"
-app:layout_constraintEnd_toEndOf="parent"
-app:layout_constraintStart_toStartOf="parent">
-
-<ImageButton
-    android:id="@+id/profileButton"
-    tools:src="@drawable/ic_baseline_view_list_24"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:layout_marginEnd="32dp"
-    android:backgroundTint="#0B7A88"
-    android:foregroundTint="#FFFFFF"
-    android:minHeight="48dp"
-    android:src="@drawable/ic_baseline_view_list_24"
-    app:layout_constraintBottom_toBottomOf="parent"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintTop_toTopOf="parent" />
-
-<ImageButton
-    android:id="@+id/addTeaButton"
-    tools:src="@drawable/ic_baseline_add_24"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:backgroundTint="#0B7A88"
-    android:foregroundTint="#FFFFFF"
-    android:minHeight="48dp"
-    android:src="@drawable/ic_baseline_add_24"
-    app:layout_constraintBottom_toBottomOf="parent"
-    app:layout_constraintEnd_toStartOf="@+id/profileButton"
-    app:layout_constraintStart_toEndOf="@+id/homeButton"
-    app:layout_constraintTop_toTopOf="parent" />
-
-<ImageButton
-    android:id="@+id/homeButton"
-    tools:src="@drawable/ic_baseline_home_24"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:layout_marginStart="32dp"
-    android:backgroundTint="#0B7A88"
-    android:foregroundTint="#FFFFFF"
-    android:minHeight="48dp"
-    android:src="@drawable/ic_baseline_home_24"
-    app:layout_constraintBottom_toBottomOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toTopOf="parent" />
-</androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/topNavBar"
@@ -103,8 +66,8 @@ app:layout_constraintStart_toStartOf="parent">
 
         <ImageButton
             android:id="@+id/searchButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:backgroundTint="#0B7A88"
             android:foregroundTint="#FFFFFF"
             android:minWidth="48dp"
@@ -114,12 +77,11 @@ app:layout_constraintStart_toStartOf="parent">
             app:layout_constraintEnd_toStartOf="@+id/saveButton"
             app:layout_constraintStart_toEndOf="@+id/searchText"
             app:layout_constraintTop_toTopOf="parent"
-            tools:src="@drawable/ic_baseline_search_24"
-            />
+            tools:src="@drawable/ic_baseline_search_24" />
 
         <EditText
             android:id="@+id/searchText"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="4dp"
             android:autofillHints=""
@@ -139,9 +101,9 @@ app:layout_constraintStart_toStartOf="parent">
 
         <ImageButton
             android:id="@+id/saveButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="16dp"
             android:backgroundTint="#0B7A88"
             android:foregroundTint="#FFFFFF"
             android:minHeight="48dp"
@@ -154,13 +116,13 @@ app:layout_constraintStart_toStartOf="parent">
             android:id="@+id/xButton"
             android:layout_width="48dp"
             android:layout_height="48dp"
+            android:background="@drawable/circle"
+            android:scaleX="0.6"
+            android:scaleY="0.6"
             app:layout_constraintBottom_toBottomOf="@+id/searchText"
             app:layout_constraintEnd_toEndOf="@+id/searchText"
             app:layout_constraintTop_toTopOf="@+id/searchText"
-            app:srcCompat="@drawable/ic_baseline_close_24"
-            android:background="@drawable/circle"
-            android:scaleX="0.6"
-            android:scaleY="0.6"/>
+            app:srcCompat="@drawable/ic_baseline_close_24" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

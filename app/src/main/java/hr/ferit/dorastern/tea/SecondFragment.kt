@@ -21,11 +21,13 @@ class SecondFragment : Fragment(){
         savedInstanceState: Bundle?
     ): View? {
 
+
+
         db= FirebaseFirestore.getInstance()
 
         val teaID= arguments?.getString("id")
 
-        val bundle=requireArguments()
+
 
         val view =inflater.inflate(R.layout.fragment_second, container, false)
 

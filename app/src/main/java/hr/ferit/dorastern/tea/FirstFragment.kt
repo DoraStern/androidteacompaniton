@@ -55,6 +55,31 @@ class FirstFragment : Fragment() {
          dateText= view.findViewById(R.id.DateAdded)
 
 
+
+        fun deleteFromEditText(){
+          view.findViewById<ImageButton>(R.id.xName).setOnClickListener{
+                if(teaName.text.isNotEmpty()){
+                    teaName.setText("")
+
+                }
+
+            }
+            view.findViewById<ImageButton>(R.id.xComment).setOnClickListener{
+                if(teaComment.text.isNotEmpty())
+                    teaComment.setText("")
+            }
+            view.findViewById<ImageButton>(R.id.xUrl).setOnClickListener{
+                if(imageUrl.text.isNotEmpty())
+                    imageUrl.setText("")
+            }
+            view.findViewById<ImageButton>(R.id.xDescription).setOnClickListener{
+                if(teaDescription.text.isNotEmpty())
+                    teaDescription.setText("")
+            }
+        }
+
+        deleteFromEditText()
+
         val popup = PopupMenu(requireContext(), teaType)
         popup.inflate(R.menu.tea_type_menu)
 
@@ -181,42 +206,48 @@ class FirstFragment : Fragment() {
             if (teaID != null){
                 db.collection("TeaDetails").document(teaID)
                     .set(teaMap)
-                    .addOnSuccessListener { Log.d("tag","DocumentSnapshot successfully written!") }
+                    .addOnSuccessListener {
+
+                        Log.d("tag","DocumentSnapshot successfully written!") }
                     .addOnFailureListener{e -> Log.w("tag", "Error writing document", e)}
 
-
-                bundle.putString("id", teaID)
 
             }
 
             else{
                 db.collection("TeaDetails").add(teaMap)
                     .addOnSuccessListener{
-                        documentReference ->
-                        var id = documentReference?.id
-                        Log.d("TEAID VALUE", id.toString())
-                        bundle.putString("id", id)
 
-                        SecondFragment().arguments=bundle
 
                     }
-
-
             }
-
         }
 
         val nextButton = view.findViewById<ImageButton>(R.id.saveButton)
 
         nextButton.setOnClickListener {
+
+
+
+        if(teaName.text.isNotEmpty()) {
+
             saveTea()
 
-            val fragment = SecondFragment()
-            fragment.arguments= bundle
 
-            val fragmentTransaction: FragmentTransaction? = activity?.supportFragmentManager?.beginTransaction()
-            fragmentTransaction?.replace(this.id, fragment)
-            fragmentTransaction?.commit()
+
+        val fragmentTransaction: FragmentTransaction? =
+        activity?.supportFragmentManager?.beginTransaction()
+        fragmentTransaction?.replace(this.id, MainFragment())
+        fragmentTransaction?.commit()
+}
+            else{
+                Toast.makeText(requireContext(), "Please fill in the name field", Toast.LENGTH_SHORT).show()
+
+            }
+
+
+
+
         }
 
 

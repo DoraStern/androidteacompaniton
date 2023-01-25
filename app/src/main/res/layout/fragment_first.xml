@@ -95,9 +95,25 @@
                     android:layout_marginEnd="16dp"
                     android:ems="10"
                     android:minHeight="48dp"
+                    android:text="No description"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/description"
                     app:layout_constraintTop_toBottomOf="@+id/typeSetup" />
+
+                <ImageButton
+                    android:id="@+id/xDescription"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="16dp"
+                    android:alpha="0.7"
+                    android:background="@drawable/circle"
+                    android:scaleX="0.4"
+                    android:scaleY="0.4"
+                    android:visibility="visible"
+                    app:layout_constraintBottom_toBottomOf="@+id/descriptionSetup"
+                    app:layout_constraintEnd_toEndOf="@+id/descriptionSetup"
+                    app:layout_constraintTop_toBottomOf="@+id/typeSetup"
+                    app:srcCompat="@drawable/ic_baseline_close_24" />
 
                 <RatingBar
                     android:id="@+id/ratingDetail"
@@ -121,9 +137,24 @@
                     android:layout_marginEnd="16dp"
                     android:ems="10"
                     android:minHeight="48dp"
+                    android:text="No comment"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/comment"
                     app:layout_constraintTop_toBottomOf="@+id/ratingDetail" />
+
+                <ImageButton
+                    android:id="@+id/xComment"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:alpha="0.7"
+                    android:background="@drawable/circle"
+                    android:scaleX="0.4"
+                    android:scaleY="0.4"
+                    android:visibility="visible"
+                    app:layout_constraintBottom_toBottomOf="@+id/commentSetup"
+                    app:layout_constraintEnd_toEndOf="@+id/commentSetup"
+                    app:layout_constraintTop_toTopOf="@+id/commentSetup"
+                    app:srcCompat="@drawable/ic_baseline_close_24" />
 
                 <TextView
                     android:id="@+id/DateAdded"
@@ -176,9 +207,24 @@
                     android:layout_marginEnd="16dp"
                     android:ems="10"
                     android:minHeight="48dp"
+                    android:text="No name"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/name"
                     app:layout_constraintTop_toBottomOf="@+id/imageDetail" />
+
+                <ImageButton
+                    android:id="@+id/xName"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:alpha="0.7"
+                    android:background="@drawable/circle"
+                    android:scaleX="0.4"
+                    android:scaleY="0.4"
+                    android:visibility="visible"
+                    app:layout_constraintBottom_toBottomOf="@+id/nameSetup"
+                    app:layout_constraintEnd_toEndOf="@+id/nameSetup"
+                    app:layout_constraintTop_toTopOf="@+id/nameSetup"
+                    app:srcCompat="@drawable/ic_baseline_close_24" />
 
                 <Button
                     android:id="@+id/dateSetup"
@@ -204,6 +250,22 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/url"
                     app:layout_constraintTop_toBottomOf="@+id/nameSetup" />
+
+                <ImageButton
+                    android:id="@+id/xUrl"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="16dp"
+                    android:alpha="0.7"
+                    android:background="@drawable/circle"
+                    android:scaleX="0.4"
+                    android:scaleY="0.4"
+                    android:visibility="visible"
+                    app:layout_constraintBottom_toTopOf="@+id/typeSetup"
+                    app:layout_constraintEnd_toEndOf="@+id/imageSetup"
+                    app:layout_constraintTop_toBottomOf="@+id/nameSetup"
+                    app:srcCompat="@drawable/ic_baseline_close_24" />
 
                 <TextView
                     android:id="@+id/name"
