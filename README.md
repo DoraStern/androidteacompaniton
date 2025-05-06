@@ -21,20 +21,21 @@
 ### 🏠 Početna stranica
 Prikazuje popis spremljenih čajeva.
 
-<img src="images/home.jpeg" alt="Početna stranica" style="width:40%; height:auto;">
+![Početna stranica](images/home.jpeg)
 
 ### 📄 Detalji o čaju
 Prikaz svih informacija o odabranom čaju.
 
-<img src="images/home.jpeg" alt="Detalji čaja" style="width:40%; height:auto;">
+![Detalji čaja](images/detail2.jpeg)
+
 
 ### ➕ Dodavanje novog čaja
 Korisnik može unijeti ime, vrstu i bilješke o čaju.
+![Dodavanje čaja](images/new.jpeg)
 
-<img src="images/new.jpeg" alt="Dodavanje novog čaja" style="width:40%; height:auto;">
 
 ### 🔍Pretraga čajeva
 Omogućuje filtriranje i brzo pronalaženje čajeva.
+![Pretraga čajeva](images/search.jpeg)
 
-<img src="images/search.jpeg" alt="Pretraga čajeva" style="width:40%; height:auto;">
 
