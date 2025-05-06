@@ -31,11 +31,13 @@ Prikaz svih informacija o odabranom čaju.
 
 ### ➕ Dodavanje novog čaja
 Korisnik može unijeti ime, vrstu i bilješke o čaju.
+
 ![Dodavanje čaja](images/new.jpeg)
 
 
 ### 🔍Pretraga čajeva
 Omogućuje filtriranje i brzo pronalaženje čajeva.
+
 ![Pretraga čajeva](images/search.jpeg)
 
 
